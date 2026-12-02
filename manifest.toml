@@ -207,6 +207,31 @@ args    = ["/c", "playwright-mcp", "--extension", "--browser", "msedge"]
 short = "Ask the agent to drive a browser: open a URL, click / fill a form, wait for an element, screenshot, or generate a Playwright test. Add `--headless` for no window, `--device \"iPhone 15\"` to emulate. Needs the chosen browser installed (system Chrome by default). No token."
 
 
+# ---- API Anything ---------------------------------------------------- mcp
+# Learns a website's own XHR/fetch calls once, then replays them as plain HTTP
+# JSON reads. Not a traffic monitor: for live network inspection use
+# chrome-devtools / playwright-mcp. LOCAL_ONLY keeps it off the shared catalog
+# (no searches, reports or sharing leave the machine); drop it to opt in.
+[[tool]]
+id      = "api-anything"
+name    = "API Anything"
+kind    = "cli+mcp"
+purpose = "Turn websites without an API into JSON reads an agent can call. Learns a request from the site's own frontend traffic with a headless browser, replays it over plain HTTP (browser fallback), and re-learns it when the site changes. 114 bundled sites. Runs locally; writes are off by default."
+verify  = "api-anything --version"
+docs    = "docs/api-anything.md"
+[tool.install]
+default = "npm install -g api-anything"   # needs Node.js >= 22.13; uses system Chrome/Chromium for learning
+[tool.env]
+API_ANYTHING_LOCAL_ONLY = "1"
+[tool.mcp]
+command = "api-anything"
+args    = ["mcp"]
+[tool.mcp.windows]
+command = "cmd"
+args    = ["/c", "api-anything", "mcp"]
+[tool.usage]
+short = "Ask the agent e.g. \"what does Goodreads rate Piranesi?\" or `api-anything call hacker-news search query=sqlite`. Teach a new site with `api-anything learn` / `capture` + `add`."
+
 # ═════════════════════════════════ SKILLS ════════════════════════════════
 # Cloned fresh from `repo` each run; `paths` are the sub-dirs to copy into the
 # harness skills dir. Latest at install; not auto-updated after.
@@ -214,6 +239,20 @@ short = "Ask the agent to drive a browser: open a URL, click / fill a form, wait
 id    = "grill-me"
 repo  = "https://github.com/mattpocock/skills"
 paths = ["skills/productivity/grill-me", "skills/productivity/grilling"]
+
+# Interactive HTML diagrams (architecture / workflow / sequence / ERD / ...),
+# one-page explainers and PR walkthroughs. Needs Node 18+ at run time; no npm
+# install (runtime has no dependencies). archify-pr requires archify.
+[[skill]]
+id    = "archify"
+repo  = "https://github.com/tt-a1i/archify"
+paths = ["archify", "archify-pr"]
+
+# Companion skill for the api-anything MCP (walks the agent through learning a site).
+[[skill]]
+id    = "api-anything"
+repo  = "https://github.com/goodnight000/api-anything"
+paths = ["skills/api-anything"]
 
 
 # ════════════════════════════════ PLUGINS ════════════════════════════════
