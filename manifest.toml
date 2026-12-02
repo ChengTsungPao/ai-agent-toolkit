@@ -215,6 +215,14 @@ id    = "grill-me"
 repo  = "https://github.com/mattpocock/skills"
 paths = ["skills/productivity/grill-me", "skills/productivity/grilling"]
 
+# Interactive HTML diagrams (architecture / workflow / sequence / ERD / ...),
+# one-page explainers and PR walkthroughs. Needs Node 18+ at run time; no npm
+# install (runtime has no dependencies). archify-pr requires archify.
+[[skill]]
+id    = "archify"
+repo  = "https://github.com/tt-a1i/archify"
+paths = ["archify", "archify-pr"]
+
 
 # ════════════════════════════════ PLUGINS ════════════════════════════════
 # Installed through each harness's own plugin system (which also updates them).
