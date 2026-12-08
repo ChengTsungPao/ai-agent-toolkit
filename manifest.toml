@@ -276,6 +276,22 @@ id    = "api-anything"
 repo  = "https://github.com/goodnight000/api-anything"
 paths = ["skills/api-anything"]
 
+# Cloudflare's multi-phase security audit of a codebase (recon -> hunting ->
+# adversarial validation -> verified findings.json -> report). Heavy: needs
+# parallel sub-agents; Node for its zero-dependency validators. Pairs with
+# SkillSpector (pre-install skill scan) — this one audits code for exploitable bugs.
+[[skill]]
+id    = "security-audit"
+repo  = "https://github.com/cloudflare/security-audit-skill"
+paths = ["skills/security-audit"]
+
+# SkillSpector's own agent skill: runs the skillspector CLI (static, --no-llm by
+# default) plus a source-aware semantic review to decide if a skill is safe.
+[[skill]]
+id    = "skill-inspector"
+repo  = "https://github.com/NVIDIA/skillspector"
+paths = ["skills/skill-inspector"]
+
 
 # ════════════════════════════════ PLUGINS ════════════════════════════════
 # Installed through each harness's own plugin system (which also updates them).
