@@ -232,6 +232,28 @@ args    = ["/c", "api-anything", "mcp"]
 [tool.usage]
 short = "Ask the agent e.g. \"what does Goodreads rate Piranesi?\" or `api-anything call hacker-news search query=sqlite`. Teach a new site with `api-anything learn` / `capture` + `add`."
 
+# ---- SkillSpector -------------------------------------------- cli + mcp
+# Pre-install scanner for agent skills / MCP servers (is this skill safe to
+# install?). Complements code audits: it looks for malicious intent, not only
+# exploitable bugs. Python 3.13 pinned because yara-python has no 3.14+ wheels.
+[[tool]]
+id      = "skillspector"
+name    = "SkillSpector"
+kind    = "cli+mcp"
+purpose = "NVIDIA's security scanner for AI agent skills. Scans a SKILL.md, skill folder, Git URL or zip before you install it: 71 patterns across prompt injection, data exfiltration, privilege escalation, supply chain (typosquatting, unpinned deps, OSV.dev CVEs), memory poisoning, dangerous code, YARA signatures, MCP tool poisoning and least privilege. Static analysis by default; optional LLM semantic pass. 0-100 risk score; JSON / Markdown / SARIF."
+verify  = "skillspector --version"
+docs    = "docs/skillspector.md"
+[tool.install]
+default = "uv tool install --python 3.13 \"skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git\""
+[tool.env]
+PYTHONUTF8 = "1"                # keep Windows stdio MCP handshake UTF-8
+PYTHONIOENCODING = "utf-8"
+[tool.mcp]
+command = "skillspector"
+args    = ["mcp"]
+[tool.usage]
+short = "Before installing a skill: `skillspector scan <path|git-url|zip> --no-llm` (add `--format json|markdown|sarif`). Or ask the agent to scan it; the MCP tool is scan_skill (pass use_llm=false unless SKILLSPECTOR_PROVIDER is set)."
+
 # ═════════════════════════════════ SKILLS ════════════════════════════════
 # Cloned fresh from `repo` each run; `paths` are the sub-dirs to copy into the
 # harness skills dir. Latest at install; not auto-updated after.
@@ -253,6 +275,22 @@ paths = ["archify", "archify-pr"]
 id    = "api-anything"
 repo  = "https://github.com/goodnight000/api-anything"
 paths = ["skills/api-anything"]
+
+# Cloudflare's multi-phase security audit of a codebase (recon -> hunting ->
+# adversarial validation -> verified findings.json -> report). Heavy: needs
+# parallel sub-agents; Node for its zero-dependency validators. Pairs with
+# SkillSpector (pre-install skill scan) — this one audits code for exploitable bugs.
+[[skill]]
+id    = "security-audit"
+repo  = "https://github.com/cloudflare/security-audit-skill"
+paths = ["skills/security-audit"]
+
+# SkillSpector's own agent skill: runs the skillspector CLI (static, --no-llm by
+# default) plus a source-aware semantic review to decide if a skill is safe.
+[[skill]]
+id    = "skill-inspector"
+repo  = "https://github.com/NVIDIA/skillspector"
+paths = ["skills/skill-inspector"]
 
 
 # ════════════════════════════════ PLUGINS ════════════════════════════════
