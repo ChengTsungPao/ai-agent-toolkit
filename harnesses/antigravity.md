@@ -14,7 +14,8 @@ Everything lands in Antigravity's global config root, `~/.gemini/config/`
   (defaults to existing or `Dev-Workstation`) and starts the daemon immediately; if skipped,
   prints instructions on how to enable anytime via `agy remote-control start --name <name>`.
   Control sessions at https://antigravity.google.com/
-- plugins: none — `superpowers` has no Antigravity install path
+- plugins: `agy plugin install https://github.com/obra/superpowers`; re-run `wire`
+  to update it (see `docs/superpowers.md`)
 
 Memory is selected automatically: `wire antigravity` prefers the local
 Personal Memory Hub (`memorycore`) when MemoryCore is healthy, and falls back
@@ -38,4 +39,4 @@ Claude-specific. Antigravity hooks live in `<root>/hooks.json` (different schema
 setup.py unwire antigravity   # managed MCP entries + skill dirs + guidelines block
 ```
 
-Leaves hand-added MCP servers, installed CLIs and your local `config.toml` alone.
+Leaves hand-added MCP servers, plugins, installed CLIs and your local `config.toml` alone.

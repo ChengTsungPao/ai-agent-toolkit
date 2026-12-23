@@ -303,6 +303,8 @@ docs    = "docs/superpowers.md"
 [plugin.install]
 claude-code = "claude plugin install superpowers@claude-plugins-official"
 codex       = "# interactive: run `/plugins`, search 'superpowers', Install"
+antigravity = "agy plugin install https://github.com/obra/superpowers"
 cursor      = "# interactive: run `/add-plugin superpowers`"
 [plugin.verify]
 claude-code = "claude plugin list"
+antigravity = "agy plugin list"
